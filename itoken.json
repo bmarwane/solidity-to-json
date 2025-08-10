@@ -1,0 +1,1500 @@
+{
+  "type": "SourceUnit",
+  "children": [
+    {
+      "type": "PragmaDirective",
+      "name": "solidity",
+      "value": "0.8.17"
+    },
+    {
+      "type": "ImportDirective",
+      "path": "../registry/interface/IIdentityRegistry.sol",
+      "symbolAliases": {},
+      "unitAlias": null
+    },
+    {
+      "type": "ImportDirective",
+      "path": "../compliance/modular/IModularCompliance.sol",
+      "symbolAliases": {},
+      "unitAlias": null
+    },
+    {
+      "type": "ImportDirective",
+      "path": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+      "symbolAliases": {},
+      "unitAlias": null
+    },
+    {
+      "type": "ContractDefinition",
+      "name": "IToken",
+      "baseContracts": [
+        {
+          "type": "InheritanceSpecifier",
+          "baseName": {
+            "type": "UserDefinedTypeName",
+            "namePath": "IERC20"
+          },
+          "arguments": null
+        }
+      ],
+      "subNodes": [
+        {
+          "type": "EventDefinition",
+          "name": "UpdatedTokenInformation",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "VariableDeclaration",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "string"
+                },
+                "name": "_newName",
+                "isStateVar": false,
+                "isIndexed": true
+              },
+              {
+                "type": "VariableDeclaration",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "string"
+                },
+                "name": "_newSymbol",
+                "isStateVar": false,
+                "isIndexed": true
+              },
+              {
+                "type": "VariableDeclaration",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "uint8"
+                },
+                "name": "_newDecimals",
+                "isStateVar": false,
+                "isIndexed": false
+              },
+              {
+                "type": "VariableDeclaration",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "string"
+                },
+                "name": "_newVersion",
+                "isStateVar": false,
+                "isIndexed": false
+              },
+              {
+                "type": "VariableDeclaration",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_newOnchainID",
+                "isStateVar": false,
+                "isIndexed": true
+              }
+            ]
+          },
+          "isAnonymous": false
+        },
+        {
+          "type": "EventDefinition",
+          "name": "IdentityRegistryAdded",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "VariableDeclaration",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_identityRegistry",
+                "isStateVar": false,
+                "isIndexed": true
+              }
+            ]
+          },
+          "isAnonymous": false
+        },
+        {
+          "type": "EventDefinition",
+          "name": "ComplianceAdded",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "VariableDeclaration",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_compliance",
+                "isStateVar": false,
+                "isIndexed": true
+              }
+            ]
+          },
+          "isAnonymous": false
+        },
+        {
+          "type": "EventDefinition",
+          "name": "RecoverySuccess",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "VariableDeclaration",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_lostWallet",
+                "isStateVar": false,
+                "isIndexed": true
+              },
+              {
+                "type": "VariableDeclaration",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_newWallet",
+                "isStateVar": false,
+                "isIndexed": true
+              },
+              {
+                "type": "VariableDeclaration",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_investorOnchainID",
+                "isStateVar": false,
+                "isIndexed": true
+              }
+            ]
+          },
+          "isAnonymous": false
+        },
+        {
+          "type": "EventDefinition",
+          "name": "AddressFrozen",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "VariableDeclaration",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_userAddress",
+                "isStateVar": false,
+                "isIndexed": true
+              },
+              {
+                "type": "VariableDeclaration",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "bool"
+                },
+                "name": "_isFrozen",
+                "isStateVar": false,
+                "isIndexed": true
+              },
+              {
+                "type": "VariableDeclaration",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_owner",
+                "isStateVar": false,
+                "isIndexed": true
+              }
+            ]
+          },
+          "isAnonymous": false
+        },
+        {
+          "type": "EventDefinition",
+          "name": "TokensFrozen",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "VariableDeclaration",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_userAddress",
+                "isStateVar": false,
+                "isIndexed": true
+              },
+              {
+                "type": "VariableDeclaration",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "uint256"
+                },
+                "name": "_amount",
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "isAnonymous": false
+        },
+        {
+          "type": "EventDefinition",
+          "name": "TokensUnfrozen",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "VariableDeclaration",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_userAddress",
+                "isStateVar": false,
+                "isIndexed": true
+              },
+              {
+                "type": "VariableDeclaration",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "uint256"
+                },
+                "name": "_amount",
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "isAnonymous": false
+        },
+        {
+          "type": "EventDefinition",
+          "name": "Paused",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "VariableDeclaration",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_userAddress",
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "isAnonymous": false
+        },
+        {
+          "type": "EventDefinition",
+          "name": "Unpaused",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "VariableDeclaration",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_userAddress",
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "isAnonymous": false
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "setName",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "string"
+                },
+                "name": "_name",
+                "storageLocation": "calldata",
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "returnParameters": [],
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": null
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "setSymbol",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "string"
+                },
+                "name": "_symbol",
+                "storageLocation": "calldata",
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "returnParameters": [],
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": null
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "setOnchainID",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_onchainID",
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "returnParameters": [],
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": null
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "pause",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": []
+          },
+          "returnParameters": [],
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": null
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "unpause",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": []
+          },
+          "returnParameters": [],
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": null
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "setAddressFrozen",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_userAddress",
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              },
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "bool"
+                },
+                "name": "_freeze",
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "returnParameters": [],
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": null
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "freezePartialTokens",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_userAddress",
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              },
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "uint256"
+                },
+                "name": "_amount",
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "returnParameters": [],
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": null
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "unfreezePartialTokens",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_userAddress",
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              },
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "uint256"
+                },
+                "name": "_amount",
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "returnParameters": [],
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": null
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "setIdentityRegistry",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_identityRegistry",
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "returnParameters": [],
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": null
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "setCompliance",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_compliance",
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "returnParameters": [],
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": null
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "forcedTransfer",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_from",
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              },
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_to",
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              },
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "uint256"
+                },
+                "name": "_amount",
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "returnParameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "bool"
+                },
+                "name": null,
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": null
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "mint",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_to",
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              },
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "uint256"
+                },
+                "name": "_amount",
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "returnParameters": [],
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": null
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "burn",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_userAddress",
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              },
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "uint256"
+                },
+                "name": "_amount",
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "returnParameters": [],
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": null
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "recoveryAddress",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_lostWallet",
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              },
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_newWallet",
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              },
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_investorOnchainID",
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "returnParameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "bool"
+                },
+                "name": null,
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": null
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "batchTransfer",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ArrayTypeName",
+                  "baseTypeName": {
+                    "type": "ElementaryTypeName",
+                    "name": "address"
+                  },
+                  "length": null
+                },
+                "name": "_toList",
+                "storageLocation": "calldata",
+                "isStateVar": false,
+                "isIndexed": false
+              },
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ArrayTypeName",
+                  "baseTypeName": {
+                    "type": "ElementaryTypeName",
+                    "name": "uint256"
+                  },
+                  "length": null
+                },
+                "name": "_amounts",
+                "storageLocation": "calldata",
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "returnParameters": [],
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": null
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "batchForcedTransfer",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ArrayTypeName",
+                  "baseTypeName": {
+                    "type": "ElementaryTypeName",
+                    "name": "address"
+                  },
+                  "length": null
+                },
+                "name": "_fromList",
+                "storageLocation": "calldata",
+                "isStateVar": false,
+                "isIndexed": false
+              },
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ArrayTypeName",
+                  "baseTypeName": {
+                    "type": "ElementaryTypeName",
+                    "name": "address"
+                  },
+                  "length": null
+                },
+                "name": "_toList",
+                "storageLocation": "calldata",
+                "isStateVar": false,
+                "isIndexed": false
+              },
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ArrayTypeName",
+                  "baseTypeName": {
+                    "type": "ElementaryTypeName",
+                    "name": "uint256"
+                  },
+                  "length": null
+                },
+                "name": "_amounts",
+                "storageLocation": "calldata",
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "returnParameters": [],
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": null
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "batchMint",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ArrayTypeName",
+                  "baseTypeName": {
+                    "type": "ElementaryTypeName",
+                    "name": "address"
+                  },
+                  "length": null
+                },
+                "name": "_toList",
+                "storageLocation": "calldata",
+                "isStateVar": false,
+                "isIndexed": false
+              },
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ArrayTypeName",
+                  "baseTypeName": {
+                    "type": "ElementaryTypeName",
+                    "name": "uint256"
+                  },
+                  "length": null
+                },
+                "name": "_amounts",
+                "storageLocation": "calldata",
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "returnParameters": [],
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": null
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "batchBurn",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ArrayTypeName",
+                  "baseTypeName": {
+                    "type": "ElementaryTypeName",
+                    "name": "address"
+                  },
+                  "length": null
+                },
+                "name": "_userAddresses",
+                "storageLocation": "calldata",
+                "isStateVar": false,
+                "isIndexed": false
+              },
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ArrayTypeName",
+                  "baseTypeName": {
+                    "type": "ElementaryTypeName",
+                    "name": "uint256"
+                  },
+                  "length": null
+                },
+                "name": "_amounts",
+                "storageLocation": "calldata",
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "returnParameters": [],
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": null
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "batchSetAddressFrozen",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ArrayTypeName",
+                  "baseTypeName": {
+                    "type": "ElementaryTypeName",
+                    "name": "address"
+                  },
+                  "length": null
+                },
+                "name": "_userAddresses",
+                "storageLocation": "calldata",
+                "isStateVar": false,
+                "isIndexed": false
+              },
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ArrayTypeName",
+                  "baseTypeName": {
+                    "type": "ElementaryTypeName",
+                    "name": "bool"
+                  },
+                  "length": null
+                },
+                "name": "_freeze",
+                "storageLocation": "calldata",
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "returnParameters": [],
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": null
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "batchFreezePartialTokens",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ArrayTypeName",
+                  "baseTypeName": {
+                    "type": "ElementaryTypeName",
+                    "name": "address"
+                  },
+                  "length": null
+                },
+                "name": "_userAddresses",
+                "storageLocation": "calldata",
+                "isStateVar": false,
+                "isIndexed": false
+              },
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ArrayTypeName",
+                  "baseTypeName": {
+                    "type": "ElementaryTypeName",
+                    "name": "uint256"
+                  },
+                  "length": null
+                },
+                "name": "_amounts",
+                "storageLocation": "calldata",
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "returnParameters": [],
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": null
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "batchUnfreezePartialTokens",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ArrayTypeName",
+                  "baseTypeName": {
+                    "type": "ElementaryTypeName",
+                    "name": "address"
+                  },
+                  "length": null
+                },
+                "name": "_userAddresses",
+                "storageLocation": "calldata",
+                "isStateVar": false,
+                "isIndexed": false
+              },
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ArrayTypeName",
+                  "baseTypeName": {
+                    "type": "ElementaryTypeName",
+                    "name": "uint256"
+                  },
+                  "length": null
+                },
+                "name": "_amounts",
+                "storageLocation": "calldata",
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "returnParameters": [],
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": null
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "decimals",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": []
+          },
+          "returnParameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "uint8"
+                },
+                "name": null,
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": "view"
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "name",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": []
+          },
+          "returnParameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "string"
+                },
+                "name": null,
+                "storageLocation": "memory",
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": "view"
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "onchainID",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": []
+          },
+          "returnParameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": null,
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": "view"
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "symbol",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": []
+          },
+          "returnParameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "string"
+                },
+                "name": null,
+                "storageLocation": "memory",
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": "view"
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "version",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": []
+          },
+          "returnParameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "string"
+                },
+                "name": null,
+                "storageLocation": "memory",
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": "view"
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "identityRegistry",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": []
+          },
+          "returnParameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "UserDefinedTypeName",
+                  "namePath": "IIdentityRegistry"
+                },
+                "name": null,
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": "view"
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "compliance",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": []
+          },
+          "returnParameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "UserDefinedTypeName",
+                  "namePath": "IModularCompliance"
+                },
+                "name": null,
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": "view"
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "paused",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": []
+          },
+          "returnParameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "bool"
+                },
+                "name": null,
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": "view"
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "isFrozen",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_userAddress",
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "returnParameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "bool"
+                },
+                "name": null,
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": "view"
+        },
+        {
+          "type": "FunctionDefinition",
+          "name": "getFrozenTokens",
+          "parameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "address"
+                },
+                "name": "_userAddress",
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "returnParameters": {
+            "type": "ParameterList",
+            "parameters": [
+              {
+                "type": "Parameter",
+                "typeName": {
+                  "type": "ElementaryTypeName",
+                  "name": "uint256"
+                },
+                "name": null,
+                "storageLocation": null,
+                "isStateVar": false,
+                "isIndexed": false
+              }
+            ]
+          },
+          "body": [],
+          "visibility": "external",
+          "modifiers": [],
+          "isConstructor": false,
+          "isFallback": false,
+          "isReceive": false,
+          "stateMutability": "view"
+        }
+      ],
+      "kind": "interface"
+    }
+  ]
+}
